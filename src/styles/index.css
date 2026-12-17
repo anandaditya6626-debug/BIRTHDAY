@@ -1,0 +1,191 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --cosmic-deep: #17112e;
+  --cosmic-violet: #30204d;
+  --cosmic-lavender: #8064b8;
+  --cosmic-lilac: #d9b8f0;
+  --cosmic-blush: #f5c9dd;
+  --cosmic-champagne: #f8eacb;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--cosmic-deep);
+  color: var(--cosmic-champagne);
+  overflow-x: hidden;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: radial-gradient(
+    ellipse at 50% 0%,
+    #281a45 0%,
+    #17112e 55%,
+    #0e091e 100%
+  );
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  overflow-x: hidden;
+}
+
+/* Custom subtle scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #120c24;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(128, 100, 184, 0.45);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(217, 184, 240, 0.7);
+}
+
+/* Aurora veil animations */
+@keyframes auroraDrift {
+  0%,
+  100% {
+    transform: translate3d(-4%, -2%, 0) scale(1) rotate(0deg);
+    opacity: 0.38;
+  }
+  50% {
+    transform: translate3d(4%, 3%, 0) scale(1.08) rotate(3deg);
+    opacity: 0.6;
+  }
+}
+
+@keyframes auroraSweep {
+  0%,
+  100% {
+    transform: translate3d(3%, 2%, 0) scale(1.02) rotate(-2deg);
+    opacity: 0.28;
+  }
+  50% {
+    transform: translate3d(-5%, -3%, 0) scale(1.1) rotate(2deg);
+    opacity: 0.5;
+  }
+}
+
+@keyframes twinkleStar {
+  0%,
+  100% {
+    opacity: 0.25;
+    transform: scale(0.85);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.18);
+  }
+}
+
+@keyframes petalFall {
+  0% {
+    transform: translate3d(0, -10vh, 0) rotate(0deg) scale(0.85);
+    opacity: 0;
+  }
+  12% {
+    opacity: 0.75;
+  }
+  85% {
+    opacity: 0.65;
+  }
+  100% {
+    transform: translate3d(var(--drift-x, 45px), 108vh, 0) rotate(320deg) scale(1);
+    opacity: 0;
+  }
+}
+
+@keyframes flameFlicker {
+  0%,
+  100% {
+    transform: scaleY(1) scaleX(1) rotate(-2deg);
+    opacity: 0.95;
+  }
+  33% {
+    transform: scaleY(1.09) scaleX(0.94) rotate(2deg);
+    opacity: 1;
+  }
+  66% {
+    transform: scaleY(0.93) scaleX(1.04) rotate(-1deg);
+    opacity: 0.9;
+  }
+}
+
+@keyframes rayRotate {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+.aurora-layer-1 {
+  animation: auroraDrift 22s ease-in-out infinite;
+}
+
+.aurora-layer-2 {
+  animation: auroraSweep 28s ease-in-out infinite;
+}
+
+.light-rays-spin {
+  animation: rayRotate 80s linear infinite;
+}
+
+.petal-float {
+  animation: petalFall var(--duration, 16s) linear infinite;
+  animation-delay: var(--delay, 0s);
+}
+
+.flame-flicker {
+  animation: flameFlicker 1.3s ease-in-out infinite;
+}
+
+/* Glassmorphism surfaces */
+.glass-cosmic {
+  background: linear-gradient(
+    145deg,
+    rgba(48, 32, 77, 0.45) 0%,
+    rgba(23, 17, 46, 0.65) 100%
+  );
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(217, 184, 240, 0.2);
+  box-shadow:
+    0 20px 55px -15px rgba(8, 4, 20, 0.75),
+    inset 0 1px 0 rgba(248, 234, 203, 0.14);
+}
+
+.text-glow-champagne {
+  text-shadow:
+    0 0 28px rgba(248, 234, 203, 0.38),
+    0 0 60px rgba(217, 184, 240, 0.25);
+}
+
+.text-glow-lilac {
+  text-shadow:
+    0 0 24px rgba(217, 184, 240, 0.48),
+    0 0 54px rgba(128, 100, 184, 0.35);
+}
+
+/* Respect reduced motion across all CSS animations */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .aurora-layer-1,
+  .aurora-layer-2,
+  .light-rays-spin,
+  .petal-float,
+  .flame-flicker {
+    animation: none !important;
+  }
+}
